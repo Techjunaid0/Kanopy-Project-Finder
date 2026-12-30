@@ -9,6 +9,12 @@ export default async function LoginPage({
   searchParams: Promise<{ next?: string | string[] }>;
 }) {
   const { next } = await searchParams;
+  // Optional, for demos only: anyone who can open this page can see these.
+  const { DEMO_EMAIL, DEMO_PASSWORD } = process.env;
+  const demoLogin =
+    DEMO_EMAIL && DEMO_PASSWORD
+      ? { email: DEMO_EMAIL, password: DEMO_PASSWORD }
+      : undefined;
 
   return (
     <>
@@ -16,7 +22,10 @@ export default async function LoginPage({
       <p className="mt-1 text-sm text-muted-foreground">
         For authorized Kanopy team members.
       </p>
-      <LoginForm next={typeof next === "string" ? next : ""} />
+      <LoginForm
+        next={typeof next === "string" ? next : ""}
+        demoLogin={demoLogin}
+      />
     </>
   );
 }

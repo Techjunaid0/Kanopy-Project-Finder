@@ -28,7 +28,9 @@ npm run user:create -- name@company.com "Full Name"
 To remove someone, delete their entry. Deploy the change for it to take effect;
 their existing sessions then stop working.
 
-Remove the `demo@kanopy.example` account before deploying.
+The optional `DEMO_EMAIL` and `DEMO_PASSWORD` variables show a login on the
+sign-in page. Anyone who can open the page can then sign in, so only set them for
+an open demo. Remove the `demo@kanopy.example` account before real use.
 
 ## Where things are
 
