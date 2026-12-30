@@ -1,49 +1,48 @@
-# Dashboard Base setup using NextJs
+# Kanopy Project Finder
 
-This an Dashboard base setup for starting MVP
+An internal web app for searching government and software development projects.
+Built with Next.js, React, and Tailwind CSS.
 
-## Features
+## Run locally
 
-- Login with username / passowrd
-- Authorization/ Role base Access Control using nextjs midleware
-- Side bar / Top Bar / Bottom bar
-- Shancn UI component example
-- Custom hook, Actions
-- Tailwind, Global Css Variables, Themes
-- Zustan Store, Axios
-- Zod for validations
-- Redis
-- Jwt Token Encryption
-
-## Run Locally
-
-Clone the project
+Requires Node.js 18.18 or later.
 
 ```bash
-  git clone https://github.com/habibqureshi/nextjs-base-setup.git
+npm install
+cp .env.example .env.local   # then set COOKIE_ENCRYPTION_KEY
+npm run dev
 ```
 
-Go to the project directory
+Generate a key with `openssl rand -base64 32`. Open http://localhost:3000.
+
+## Manage who can sign in
+
+The allowlist is in `src/config/authorized-users.ts`.
+
+To add someone, run this and paste the entry it prints into the list:
 
 ```bash
-  cd nextjs-base-setup
+npm run user:create -- name@company.com "Full Name"
 ```
 
-Node Version : `v23.6.0`
-FastApi Version : `v15.0.0`
+To remove someone, delete their entry. Deploy the change for it to take effect;
+their existing sessions then stop working.
 
-Install dependencies
+Remove the `demo@kanopy.example` account before deploying.
 
-```bash
-  npm i
-```
+## Where things are
 
+| Path | Purpose |
+| --- | --- |
+| `src/config/authorized-users.ts` | Allowlist |
+| `src/data/projects.ts` | Sample projects (fictional) |
+| `src/lib/projects.ts` | Reads project data; checks the session first |
+| `src/lib/auth.ts`, `src/lib/session.ts` | Sessions and access checks |
+| `src/middleware.ts` | Redirects signed-out visitors to login |
+| `src/components/projects/` | Search, cards, and statistics |
 
-Start the server
+## Deploying
 
-```bash
-    npm run dev
-```
-## Authors
-
-- [@habibqureshi](https://github.com/habibqureshi)
+- Set `COOKIE_ENCRYPTION_KEY` in the host's environment.
+- Serve over HTTPS. The session cookie is not sent over plain HTTP in production.
+- Add rate limiting for login attempts at the proxy or host. The app has none.
